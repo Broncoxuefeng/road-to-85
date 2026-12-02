@@ -1339,6 +1339,35 @@ td .sub { display: block; font-size: 11px; color: #9AA0A6; margin-top: 2px; }
   .metric { min-width:0; padding:12px; }
   .metric-value { font-size:clamp(20px,5.7vw,30px); }
 }
+.review-picks { padding:18px 22px; margin-bottom:16px; }
+.pick-heading,.memory-actions,.sample-line { display:flex; align-items:baseline; gap:10px; }
+.pick-heading { justify-content:space-between; flex-wrap:wrap; margin-bottom:12px; }
+.pick-heading h2 { margin:0; font-size:17px; }
+.pick-heading span,.pick-score,.sample-line small { color:#bac2bf; font-size:12px; }
+.pick-heading b,.pick-diff { color:var(--gold); }
+.pick-row { display:grid; grid-template-columns:minmax(80px,1fr) minmax(98px,1.35fr) auto auto; gap:4px 14px; align-items:center; width:100%; text-align:left; padding:10px 6px; border-top:1px solid var(--line); background:transparent; color:var(--ink); }
+.pick-row:hover,.pick-row:focus-visible { background:#263129; }
+.pick-hole strong,.pick-score b { color:var(--ink); font-size:16px; }
+.pick-row small { display:block; font-size:12px; color:var(--muted); }
+.pick-row .icon { width:15px; color:var(--mint); }
+.pick-diff { font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; }
+.pick-note { grid-column:1/-1; color:#b6cebc; overflow-wrap:anywhere; }
+.hole-memory { padding:15px; border:1px solid #3d5847; background:#202d24; border-radius:10px; margin-bottom:14px; }
+.hole-memory label,.hole-memory textarea { display:block; }
+.hole-memory textarea { width:100%; margin:5px 0 10px; padding:8px; color:var(--ink); background:#151d18; border:1px solid #526759; border-radius:6px; }
+.memory-actions { justify-content:space-between; color:var(--mint); }
+.card-hole-link { background:transparent; color:var(--blue); text-decoration:underline; padding:4px; }
+.current-hole { box-shadow:inset 0 -2px var(--mint); }
+.sample-line { gap:6px; margin-top:5px; flex-wrap:wrap; }
+.sample-line b { font-size:20px; font-variant-numeric:tabular-nums; }
+.sample-line small { margin-left:auto; }
+@media(max-width:640px) {
+  .review-picks { padding:14px; }
+  .pick-heading { gap:3px 8px; }
+  .pick-row { gap:4px 6px; padding:9px 0; grid-template-columns:minmax(70px,1fr) minmax(90px,1.15fr) auto auto; }
+  .hole-memory textarea { font-size:16px; }
+  .sample-line small { font-size:11px; }
+}
 </style>
 </head>
 <body>
@@ -2624,7 +2653,7 @@ function trafficLightMatrixHTML(r, ev) {
     const diffS = actS - tgtS;
     return '<div class="tablewrap"><table class="sc-table" style="margin-bottom:10px"><thead><tr>' +
       '<th style="text-align:left;padding-left:10px;min-width:118px">' + esc(label) + ' · 指标</th>' +
-      slice.map(h => '<th>' + esc(h.label || ('#' + h.h)) + '<div style="font-size:9px;font-weight:400;color:#80868B">P' + h.par + (h.playSeq ? '·顺' + h.playSeq : '') + '</div></th>').join('') +
+      slice.map(h => '<th data-card-hole="' + esc(h.h) + '">' + esc(h.label || ('#' + h.h)) + '<div style="font-size:9px;font-weight:400;color:#80868B">P' + h.par + (h.playSeq ? '·顺' + h.playSeq : '') + '</div></th>').join('') +
       '<th>小计</th></tr></thead><tbody>' +
       '<tr><td class="lbl">Index 难度档</td>' +
         slice.map(h => '<td><span class="idx-tag ' + (h.isHard ? 'idx-hard' : 'idx-easy') + '">Idx' + (h.idx ?? '—') + '</span></td>').join('') +
@@ -2781,6 +2810,28 @@ function roundSummarySectionHTML(active, ev) {
   '</section>';
 }
 
+function holeName(h) {
+  return h.label || (h.sec ? h.sec + ' · ' : '') + '第 ' + h.h + ' 洞';
+}
+function priorityHoles(round, ev) {
+  const eligible = (ev.holes || []).filter(h => Number.isInteger(h.idx) && h.idx >= 1 && h.idx <= 18 &&
+    Number.isInteger(h.par) && h.par > 0 && Number.isInteger(h.score) && h.score > 0);
+  const top = eligible.filter(h => h.scoreDiff > 0)
+    .sort((a, b) => b.scoreDiff - a.scoreDiff || (a.playSeq || a.h) - (b.playSeq || b.h)).slice(0, 3);
+  const total = top.reduce((sum, h) => sum + h.scoreDiff, 0);
+  const empty = eligible.length ? '有完整数据的球洞都守住了配额。' : '补齐逐洞杆数、Par 和 Index 后，这里会显示超配额最多的洞。';
+  return '<section class="panel review-picks"><div class="pick-heading"><h2>重点球洞复盘</h2>' +
+    (top.length ? '<span>' + top.length + ' 洞合计超配额 <b>' + total + ' 杆</b></span>' : '') + '</div>' +
+    (top.length ? '<div class="pick-list">' + top.map(h =>
+      '<button type="button" class="pick-row" data-open-scorecard="' + esc(round._id) + '" data-review-hole="' + esc(h.h) + '">' +
+      '<span class="pick-hole"><strong>' + esc(holeName(h)) + '</strong><small>Par ' + h.par + ' · Index ' + h.idx + '</small></span>' +
+      '<span class="pick-score">实打 <b>' + h.score + '</b> / 配额 ' + h.target +
+      '<small>' + (h.hasPutts ? '非推杆 ' + h.toGreen + ' · 推杆 ' + h.putts : '推杆未记录') + '</small></span>' +
+      '<span class="pick-diff">+' + h.scoreDiff + '</span>' + icon('arrow') +
+      (round.holeNotes?.[h.h] ? '<span class="pick-note">我的回忆 · ' + esc(round.holeNotes[h.h]) + '</span>' : '') + '</button>'
+    ).join('') + '</div>' : '<p class="muted">' + empty + '</p>') +
+    (eligible.length && eligible.length < ev.holes.length ? '<small>仅比较已填杆数、Par 和 Index 的 ' + eligible.length + ' 洞。</small>' : '') + '</section>';
+}
 function break100VisualizerSection(filteredRounds) {
   const allComplete = completeRounds();
   const agg = aggregateBreak100Stats(allComplete);
@@ -2859,7 +2910,7 @@ function break100VisualizerSection(filteredRounds) {
       '</div>' +
     '</section>';
 
-  const summaryBlock = roundSummarySectionHTML(active, ev);
+  const summaryBlock = priorityHoles(active, ev) + roundSummarySectionHTML(active, ev);
   if (!ev.hasDetail) return switchBar + summaryBlock + pillarsHtml;
 
   const overTarget = active.score - ev.targetTotal;
@@ -4623,6 +4674,7 @@ function roundStatsSummary(list18) {
     bestEqScore: eqScores.length ? Math.min(...eqScores) : null,
     avgDiff: avg(diffs),
     bestDiff: diffs.length ? Math.min(...diffs) : null,
+    samples: {putts:putts.length, penalties:pens.length, threePutts:threeP.length, gir:girRows.length, fir:fwRows.length},
     avgPutts: avg(putts),
     avgPenalties: avg(pens),
     avgThreePutts: avg(threeP),
@@ -4633,7 +4685,7 @@ function roundStatsSummary(list18) {
 }
 
 
-function openScorecardViewer(roundId) {
+function openScorecardViewer(roundId, focusHole) {
   const rec = records.find(r => r.id === roundId);
   const d = rec?.data;
   if (!d || !Array.isArray(d.holesDetail) || !d.holesDetail.length) return;
@@ -4645,7 +4697,14 @@ function openScorecardViewer(roundId) {
     const sub = hd.filter(h => h.par === p);
     return sub.length ? num(avg(sub.map(h => h.score)), 2) : '—';
   };
-  $('#scbody').innerHTML =
+  const focused = hd.find(h => h.h === focusHole);
+  const noteEditor = focused ? '<form class="hole-memory"><div class="pick-heading"><h2>' + esc(holeName(focused)) +
+    '</h2><span>Par ' + esc(focused.par) + ' · Index ' + esc(focused.hdcp ?? '—') + '</span></div>' +
+    '<p>实打 <b>' + focused.score + ' 杆</b> · 配额 ' + (focused.idx >= 1 && focused.idx <= 18 ? focused.target : '—') +
+    ' · ' + (focused.hasPutts ? '非推杆 ' + focused.toGreen + ' · 推杆 ' + focused.putts : '推杆未记录') + '</p>' +
+    '<label for="hole-memory-text">我的回忆</label><textarea id="hole-memory-text" maxlength="1000" rows="2" placeholder="这洞发生了什么？下次想怎样打？">' +
+    esc(d.holeNotes?.[focused.h]) + '</textarea><div class="memory-actions"><span role="status"></span><button type="submit" class="btn sm">保存回忆</button></div></form>' : '';
+  $('#scbody').innerHTML = noteEditor +
     '<div class="sc-summary">' +
       '<div class="sc-pill">单洞成绩达标<b style="color:#FDD663">' + ev.scoreHits + ' / 18</b></div>' +
       '<div class="sc-pill">难洞 Idx1–9(+2)<b>' + ev.hardHits + ' / ' + ev.hardCount + '</b></div>' +
@@ -4658,7 +4717,43 @@ function openScorecardViewer(roundId) {
     trafficLightMatrixHTML(d, ev) +
     (d.note ? '<div class="hint" style="margin-bottom:10px">' + esc(d.note) + '</div>' : '') +
     (d.scorecardImg ? '<details class="sc-orig" open><summary style="cursor:pointer;color:#A8C7FA;font-size:12px">查看原始手写计分卡扫描图</summary><img src="' + encodeURI(d.scorecardImg) + '" alt="原始计分卡"></details>' : '');
+  // The same notes remain accessible from the full card after the ranking changes.
+  const headers = $('#scbody').querySelectorAll('.sc-table th[data-card-hole]');
+  for (const header of headers) {
+    const hole = Number(header.dataset.cardHole);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'card-hole-link';
+    button.title = '查看球洞与回忆';
+    button.textContent = header.firstChild.textContent;
+    button.onclick = () => openScorecardViewer(roundId, hole);
+    header.replaceChild(button, header.firstChild);
+    if (hole === focusHole) header.classList.add('current-hole');
+  }
   if (!$('#scorecard-dialog').open) $('#scorecard-dialog').showModal();
+  $('#scbody').scrollTop = 0;
+  if (focused) {
+    const form = $('#scbody .hole-memory');
+    form.scrollIntoView({block:'nearest'});
+    form.onsubmit = async event => {
+      event.preventDefault();
+      const submit = form.querySelector('button[type="submit"]'), status = form.querySelector('[role="status"]');
+      const notes = {...d.holeNotes};
+      const value = form.querySelector('textarea').value.trim();
+      if (value === (notes[focused.h] || '')) { status.textContent = '已保存'; return; }
+      if (value) notes[focused.h] = value; else delete notes[focused.h];
+      submit.disabled = true;
+      try {
+        const saved = await api('/api/record', {method:'PUT', body:JSON.stringify({id:rec.id, kind:'round', revision:rec.revision, data:{...d, holeNotes:notes}})});
+        records = records.filter(x => x.id !== rec.id).concat(saved);
+        render();
+        openScorecardViewer(roundId, focusHole);
+        $('#scbody .memory-actions [role="status"]').textContent = '已保存到当前浏览器';
+        $('#scbody .memory-actions button').focus({preventScroll:true});
+      } catch (error) { status.textContent = error.message; }
+      finally { submit.disabled = false; }
+    };
+  }
 }
 
 function roundTable(a, brief = false) {
@@ -5057,7 +5152,7 @@ function overview() {
           '<div class="chartfooter">' +
             (chartMode === 'score'
               ? '<span><i class="dot"></i>实打总杆</span><span><i class="dot blue"></i>标准场等效杆(Slope校准)</span><span><i class="dot orange"></i>破百线(99杆)</span><span style="margin-left:auto">最佳实打 ' + num(st.bestScore, 0) + ' 杆 · 最佳等效 <b style="color:#81C995">' + num(st.bestEqScore, 1) + ' 杆</b></span>'
-              : '<span><i class="dot blue"></i>总推杆数（目标 ≤36推）</span><span><i class="dot coral"></i>罚杆柱状对比</span><span style="margin-left:auto">场均三推+ ' + num(st.avgThreePutts) + ' 洞</span>') +
+              : '<span><i class="dot blue"></i>总推杆数（目标 ≤36推）</span><span><i class="dot coral"></i>罚杆柱状对比</span><span style="margin-left:auto">场均三推+ ' + num(st.avgThreePutts) + ' 洞（' + st.samples.threePutts + ' 场）</span>') +
           '</div></div></div>' +
       '<div class="panel"><div class="panelhead"><div><h2>进阶 85 杆六阶里程碑</h2><p>过程控制指标 + 总杆突破双轨点亮</p></div>' + icon('flag') + '</div>' +
         '<div class="panelbody"><div class="milestones">' +
@@ -5067,7 +5162,12 @@ function overview() {
     '</section>' +
     '<section class="metrics">' +
       metric(cr.length ? '近 ' + Math.min(cr.length, 5) + ' 场平均杆数' : '最近平均杆数', num(last5), '杆', cr.length ? '所选时段等效均杆 ' + num(st.avgEqScore, 1) + ' · 最佳等效 ' + num(st.bestEqScore, 1) + ' 杆' : '完整18洞 · 待录入首场', 'trend') +
-      metric('推杆 / 罚杆场均', cr.length ? num(st.avgPutts) + ' / ' + num(st.avgPenalties) : '—', '', st.girPct != null ? '标On率 GIR ' + num(st.girPct, 0) + '%' + (st.firPct == null ? '' : ' · FIR ' + num(st.firPct, 0) + '%') : '录入推杆、罚杆与标On后自动核算', 'flag') +
+      '<div class="metric scoring-samples"><div class="metric-top">推杆与罚杆<span class="metric-icon">' + icon('flag') + '</span></div>' +
+        [['推杆', st.avgPutts, st.samples.putts], ['罚杆', st.avgPenalties, st.samples.penalties]].map(([label, value, count]) =>
+          '<div class="sample-line"><span>' + label + '</span><b>' + num(value) + '</b><small>' +
+          (count === 0 ? '暂无记录' : (count === 1 ? '仅 1 场' : count + ' 场均值')) + '</small></div>').join('') +
+        '<div class="metric-note">' + [st.samples.gir ? 'GIR ' + num(st.girPct, 0) + '%（' + st.samples.gir + ' 场）' : '',
+          st.samples.fir ? 'FIR ' + num(st.firPct, 0) + '%（' + st.samples.fir + ' 场）' : ''].filter(Boolean).join(' · ') + '</div></div>' +
       metric('累计训练投入', num(minutes / 60), '小时', tt.length + ' 次专项练习 · 在包 ' + activeBag.length + ' 支球杆', 'target') +
       metric('高尔夫总花费', yuan(money), '', trainMoney > 0 ? '训练 ' + yuan(trainMoney) + ' · 下场及差旅 ' + yuan(round2(money - trainMoney)) : (year === 'all' ? '全部年份累计实际支出' : year + ' 年已记录实际支出'), 'wallet') +
     '</section>' +
@@ -5123,8 +5223,8 @@ function roundsPage() {
       '<span><b>' + num(st.avgScore) + '</b>实打均杆</span>' +
       '<span style="color:#81C995"><b style="color:#81C995">' + num(st.bestEqScore, 1) + '</b>最佳标准场等效杆</span>' +
       '<span class="gold"><b>' + num(st.bestScore, 0) + '</b>最佳实打 (距破百' + (st.bestScore != null ? (st.bestScore <= 99 ? '已达成' : '+' + (st.bestScore - 99)) : '—') + ')</span>' +
-      '<span class="blue"><b>' + num(st.avgPutts) + '</b>场均推杆 (目标36)</span>' +
-      '<span><b>' + num(st.avgThreePutts) + '</b>场均三推+洞数</span>' +
+      '<span class="blue"><b>' + num(st.avgPutts) + '</b>场均推杆（' + st.samples.putts + ' 场 · 目标36）</span>' +
+      '<span><b>' + num(st.avgThreePutts) + '</b>场均三推+洞数（' + st.samples.threePutts + ' 场）</span>' +
     '</div>' + roundTable(a) + '</div>';
 }
 
@@ -6103,7 +6203,7 @@ function render() {
   $$('[data-delete]').forEach(x => x.onclick = () => removeRecord(x.dataset.delete));
   $$('[data-csv]').forEach(x => x.onclick = () => exportCSV(x.dataset.csv));
   $$('[data-open-holes]').forEach(x => x.onclick = () => openHoleViewer(x.dataset.openHoles, 0));
-  $$('[data-open-scorecard]').forEach(x => x.onclick = () => openScorecardViewer(x.dataset.openScorecard));
+  $$('[data-open-scorecard]').forEach(x => x.onclick = () => openScorecardViewer(x.dataset.openScorecard, Number(x.dataset.reviewHole)));
   $$('[data-edit-summary]').forEach(x => x.onclick = () => {
     const r = records.find(item => item.id === x.dataset.editSummary);
     if (r) openForm('roundSummary', {id: r.id, kind: 'roundSummary', revision: r.revision, data: r.data, origData: r.data});
@@ -6590,7 +6690,7 @@ async function saveRecord(e) {
     d[key] = d[key] === '' || d[key] === undefined ? null : Number(d[key]);
   }
   if ('cost' in d && d.cost === null) d.cost = 0;
-  if (editing?.data) { for (const kp of ['holesDetail', 'scorecardImg', 'outName', 'inName', 'outScore', 'inScore', 'userNote', 'customHighlights', 'customIssues', 'shotsDetail', 'sourceImg', 'costNote', 'costDetail', 'roundId', 'time', 'cardImg', 'richVersion', 'tags', 'ratingSource']) if (kp in editing.data && !(kp in d)) d[kp] = editing.data[kp]; }
+  if (editing?.data) { for (const kp of ['holeNotes', 'holesDetail', 'scorecardImg', 'outName', 'inName', 'outScore', 'inScore', 'userNote', 'customHighlights', 'customIssues', 'shotsDetail', 'sourceImg', 'costNote', 'costDetail', 'roundId', 'time', 'cardImg', 'richVersion', 'tags', 'ratingSource']) if (kp in editing.data && !(kp in d)) d[kp] = editing.data[kp]; }
   if (k === 'round') {
     d.complete = f.elements.complete.checked;
     if ((d.gir != null && d.gir > d.holes) || (d.fairways != null && d.fairways > d.holes)) {
