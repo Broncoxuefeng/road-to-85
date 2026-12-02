@@ -1268,6 +1268,77 @@ td .sub { display: block; font-size: 11px; color: #9AA0A6; margin-top: 2px; }
   font-variant-numeric: tabular-nums;
 }
 .course-diff-strip b { color: var(--gold); font-weight: 600; }
+/* Score overview, round review and compact mobile navigation */
+.brand small { white-space: nowrap; }
+.progress-hero + .grid2 { margin-top:16px; }
+.grid2 > .panel + .panel { margin-top:0; }
+.progress-hero { display: flex; gap: clamp(20px,5vw,76px); min-height: 187px; background: linear-gradient(110deg,#182820,#1a2923 52%,#203b2b); border-color:#375342; }
+.progress-hero .hero-text, .hero-latest { position:relative; z-index:1; }
+.stage-caption { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:var(--gold); }
+.stage-caption i { width:18px; height:2px; background:currentColor; }
+.progress-hero h2 { display:flex; align-items:baseline; gap:8px; margin:10px 0 4px; }
+.progress-hero h2 span { color:#dbe7df; font-size:15px; }
+.progress-hero h2 b,.round-total b { font-size:58px; line-height:1; font-weight:600; letter-spacing:-.055em; color:#b1eabe; font-variant-numeric:tabular-nums; }
+.progress-hero h2 small,.round-total { font-size:14px; color:#b5cabb; }
+.progress-hero p strong { color:var(--gold); }
+.long-goal { margin-left:10px; color:#aebdb3; }
+.hero-latest { display:grid; justify-items:start; gap:4px; border-left:1px solid #45604e; padding-left:24px; }
+.hero-latest small,.round-lead small { font-size:12px; color:#b4c3b9; }
+.hero-latest b { font-size:18px; }
+.hero-latest .textbtn { padding:4px 0; color:#acf1be; }
+.progress-hero .hero-art { width:26%; opacity:.68; }
+.metric:nth-child(4) .metric-value { color:var(--ink); }
+.metric:nth-child(4) .metric-icon { color:var(--muted); background:var(--light); }
+.round-lead { padding:22px 24px; margin-bottom:16px; background:linear-gradient(118deg,#1b2b21,#1d2522); border:1px solid #385240; border-radius:13px; }
+.round-lead-head,.round-split,.round-selectors { display:flex; align-items:center; gap:14px; }
+.round-lead-head { justify-content:space-between; }
+.round-lead h2 { font-size:22px; margin:2px 0 0; }
+.round-total { white-space:nowrap; }
+.round-total b { font-size:44px; }
+.round-split { margin-top:15px; }
+.round-split div { display:grid; min-width:52px; }
+.round-split b { font-size:21px; font-variant-numeric:tabular-nums; }
+.round-split button { margin-left:auto; }
+.round-selectors { margin-top:14px; padding-top:12px; border-top:1px solid #37493d; flex-wrap:wrap; gap:8px; }
+.round-selectors select { min-width:0; max-width:100%; }
+.review-rules { margin:16px 0; }
+.review-rules summary { padding:14px 18px; cursor:pointer; font-weight:600; }
+.map-filter-row,.nav #more-nav { display:none; }
+#more-menu { width:min(360px,90vw); padding:20px; }
+#more-menu form,.more-links button { display:flex; align-items:center; justify-content:space-between; }
+.more-links { display:grid; gap:6px; margin-top:12px; }
+.more-links button { background:var(--light); color:var(--ink); border-radius:8px; min-height:48px; gap:12px; padding:8px 14px; text-align:left; }
+.more-links button svg:last-child { margin-left:auto; }
+.more-links [aria-current="page"] { color:var(--mint); }
+@media(max-width:640px) {
+  .nav { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .nav [data-page="bag"],.nav [data-page="journal"],.nav [data-page="expenses"] { display:none; }
+  .nav #more-nav { display:flex; }
+  .nav button { min-height:46px; }
+  .nav span { font-size:11px; }
+  .progress-hero { align-items:stretch; flex-direction:column; gap:12px; padding:18px; }
+  .progress-hero .hero-text { max-width:none; }
+  .progress-hero h2 b { font-size:52px; }
+  .progress-hero .hero-art { top:-10px; right:-3px; width:32%; height:110px; opacity:.58; }
+  .hero-latest { border-left:0; padding:10px 0 0; border-top:1px solid #385240; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:3px 8px; }
+  .hero-latest small { grid-column:1/-1; }
+  .hero-latest b { font-size:15px; }
+  .hero-latest span { font-size:13px; }
+  .hero-latest .textbtn { grid-column:1/-1; min-height:36px; }
+  .round-lead { padding:16px; }
+  .round-lead h2 { font-size:18px; }
+  .round-total b { font-size:36px; }
+  .round-split { gap:8px; }
+  .round-split div { min-width:37px; }
+  .round-selectors select { flex:1 1 100%; width:100%; }
+  .grid2 .chart { overflow-x:auto; }
+  .grid2 .chart svg { min-width:var(--plot-min,0); }
+  .map-filter-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 15px 12px; font-size:13px; }
+  #map-filters:not(.expanded) { display:none; }
+  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .metric { min-width:0; padding:12px; }
+  .metric-value { font-size:clamp(20px,5.7vw,30px); }
+}
 </style>
 </head>
 <body>
@@ -1275,9 +1346,9 @@ td .sub { display: block; font-size: 11px; color: #9AA0A6; margin-top: 2px; }
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg></div>
-      <div><strong>通往85杆</strong><small>ROAD TO EIGHTY FIVE</small></div>
+      <div><strong>通往 85 杆</strong><small>ROAD TO 85</small></div>
     </div>
-    <div class="navlabel">MY GOLF JOURNEY</div>
+    <div class="navlabel">我的高尔夫</div>
     <nav class="nav" aria-label="主要导航">
       <button data-page="overview" class="active"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"></use></svg><span>我的看板</span></button>
       <button data-page="rounds"><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg><span>下场记录</span></button>
@@ -1286,6 +1357,7 @@ td .sub { display: block; font-size: 11px; color: #9AA0A6; margin-top: 2px; }
       <button data-page="courses"><svg class="icon" aria-hidden="true"><use href="#i-map"></use></svg><span>球场打卡</span></button>
       <button data-page="journal"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><span>打球随记</span></button>
       <button data-page="expenses"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg><span>高尔夫花费</span></button>
+      <button type="button" id="more-nav" aria-haspopup="dialog" aria-controls="more-menu"><svg class="icon" aria-hidden="true"><use href="#i-more"></use></svg><span>更多</span></button>
     </nav>
     <div class="sidegoal"><small>STAGE 1 · 当前首战目标</small><b id="sidetarget">破 100<span> · 99杆</span></b><span>难洞+2 · 易洞+1 · 终极目标 85杆</span><svg class="icon" aria-hidden="true"><use href="#i-flag"></use></svg></div>
     <div class="profile">
@@ -1314,6 +1386,7 @@ td .sub { display: block; font-size: 11px; color: #9AA0A6; margin-top: 2px; }
   </main>
 </div>
 
+<dialog id="more-menu" class="dialog" aria-labelledby="more-title"><form method="dialog"><strong id="more-title">更多</strong><button class="iconbtn" aria-label="关闭">✕</button></form><div class="more-links"></div></dialog>
 <dialog class="dialog" id="dialog">
   <div class="dialoghead">
     <div><h2 id="dialogtitle"></h2><p id="dialogsub"></p></div>
@@ -1364,6 +1437,8 @@ td .sub { display: block; font-size: 11px; color: #9AA0A6; margin-top: 2px; }
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l1-6L16 3l5 5-11 11Z"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="4" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="20" cy="12" r="1.4"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
   <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 7 6 6 5-4 7 10m-6 0h6v-6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
@@ -1518,6 +1593,7 @@ for (const c of clubs) {
 const canonical = s => clubIndex.get(normClub(s))?.[0] || String(s || '').trim();
 
 let mapScope = 'bay', mapChoice = '', mapGroup = [], mapZoom = 1, mapCenter = [400, 230], mapObserver = null;
+let atlasFiltersOpen = false;
 let mapCity = '', mapDistrict = '', guideZone = '', mapDiffTier = '', mapSort = 'default';
 const districtSVG = new Map(), hitPaths = new Map();
 
@@ -1942,12 +2018,14 @@ function atlasMarkup() {
   }
   const litRowsSorted = baseRows.filter(c => c.done).sort((a, b) => (a.diff?.slope ?? 0) - (b.diff?.slope ?? 0));
   return '<section class="atlas panel" aria-label="球场足迹地图">' +
-    '<div class="atlas-head"><div><div class="eyebrow">COURSE ATLAS · 球场足迹与难度全景</div><h2>我的高尔夫地图</h2></div>' +
+    '<div class="atlas-head"><div><h2>球场地图</h2></div>' +
     '<div class="atlas-count"><b>' + lit + '</b>/ ' + total + ' 座已点亮</div></div>' +
-    '<div class="atlas-tabs" aria-label="地图范围">' +
+    '<div class="map-filter-row"><span>' + esc([mapScopes[mapScope], mapCity || guideZone, mapDistrict, mapDiffTier && ({easy:'轻松入门', friendly:'标准友好', advanced:'中高进阶', hard:'高难试金石'}[mapDiffTier] || '已选难度')].filter(Boolean).join(' · ')) +
+    '</span><button type="button" class="btn secondary" id="map-filter-toggle" aria-controls="map-filters" aria-expanded="' + atlasFiltersOpen + '">' + (atlasFiltersOpen ? '收起筛选' : '筛选') + '</button></div>' +
+    '<div id="map-filters" class="' + (atlasFiltersOpen ? 'expanded' : '') + '"><div class="atlas-tabs" aria-label="地图范围">' +
       Object.entries(mapScopes).map(([k, v]) => '<button type="button" data-scope="' + k + '" aria-pressed="' + (k === mapScope) + '">' + v + '</button>').join('') +
     '</div>' +
-    detailTools(baseRows) +
+    detailTools(baseRows) + '</div>' +
     '<div class="atlas-grid">' +
       '<div class="atlas-stage">' +
         '<svg id="atlas-svg" viewBox="0 0 800 460" role="group" aria-label="' + (mapCity || mapScopes[mapScope]) + '球场位置"></svg>' +
@@ -2066,6 +2144,13 @@ function drawAtlas() {
   });
 }
 function bindAtlas() {
+  const filterToggle = $('#map-filter-toggle');
+  if (filterToggle) filterToggle.onclick = () => {
+    atlasFiltersOpen = !atlasFiltersOpen;
+    $('#map-filters').classList.toggle('expanded', atlasFiltersOpen);
+    filterToggle.setAttribute('aria-expanded', String(atlasFiltersOpen));
+    filterToggle.textContent = atlasFiltersOpen ? '收起筛选' : '筛选';
+  };
   if (mapObserver) { mapObserver.disconnect(); mapObserver = null; }
   const svg = $('#atlas-svg'); if (!svg) return;
   $$('[data-scope]').forEach(b => b.onclick = () => { mapScope = b.dataset.scope; resetAtlas(); render(); });
@@ -2337,17 +2422,17 @@ function yearHiddenBanner() {
 }
 function pageHead(title, sub, action) {
   const eyebrows = {
-    overview: 'YOUR GAME, YOUR JOURNEY',
-    rounds: 'EVERY ROUND COUNTS · 技术复盘',
+    overview: 'ROAD TO 85',
+    rounds: 'ROUND REVIEW',
     training: 'PRACTICE WITH PURPOSE · 专项打磨',
     bag: 'WEAPON SYSTEM · 球包与码数阶梯',
-    courses: 'COURSE FOOTPRINT · 球场足迹',
+    courses: 'COURSE ATLAS',
     journal: 'ON THE COURSE · 球场随记',
     expenses: 'GOLF LEDGER · 账本与备份'
   };
   const showYear = !['courses', 'bag'].includes(page);
   return yearHiddenBanner() +
-    '<div class="pagehead"><div><div class="eyebrow">' + eyebrows[page] + '</div><h1>' + title + '</h1><p>' + sub + '</p></div>' +
+    '<div class="pagehead"><div><div class="eyebrow">' + eyebrows[page] + '</div><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' +
     '<div class="actions">' + (showYear ? '<select class="select" id="year" aria-label="统计年份">' + yearOptions() + '</select>' : '') + (action || '') + '</div></div>';
 }
 const addbutton = (k, label) => '<button type="button" class="btn" data-add="' + k + '">' + icon('plus') + label + '</button>';
@@ -2699,8 +2784,6 @@ function roundSummarySectionHTML(active, ev) {
 function break100VisualizerSection(filteredRounds) {
   const allComplete = completeRounds();
   const agg = aggregateBreak100Stats(allComplete);
-  const detailedRounds = filteredRounds.filter(x => Array.isArray(x.holesDetail) && x.holesDetail.length === 18);
-  let active = detailedRounds.find(x => x._id === selectedRoundId) || detailedRounds[0] || null;
 
   const scorePct = agg.totalHoles ? Math.round(agg.scoreHits / agg.totalHoles * 100) : 0;
   const hardPct = agg.hardCount ? Math.round(agg.hardHits / agg.hardCount * 100) : 0;
@@ -2736,22 +2819,29 @@ function break100VisualizerSection(filteredRounds) {
       '</div>' +
     '</section>';
 
-  const selectableRounds = filteredRounds.length ? filteredRounds : allComplete;
-  if (!selectableRounds.length) return pillarsHtml;
+  const selectableRounds = filteredRounds;
+  if (!selectableRounds.length) return '<section class="panel panelbody">当前范围暂无下场记录。</section>' + pillarsHtml;
   const uniqueCourses = [...new Set(selectableRounds.map(x => canonical(x.course)))];
   if (selectedVizCourse !== 'all' && !uniqueCourses.includes(selectedVizCourse)) selectedVizCourse = 'all';
   const courseFiltered = selectedVizCourse === 'all' ? selectableRounds : selectableRounds.filter(x => canonical(x.course) === selectedVizCourse);
-  active = courseFiltered.find(x => x._id === selectedRoundId) || courseFiltered[0];
+  const active = courseFiltered.find(x => x._id === selectedRoundId) || courseFiltered[0];
   const ev = evaluateRoundTargets(active);
 
+  const detail = active.holesDetail || [];
+  function nineTotal(start) {
+    const nine = detail.slice(start, start + 9);
+    return nine.length === 9 && nine.every(h => Number.isFinite(h.score))
+      ? nine.reduce((total, h) => total + h.score, 0) : null;
+  }
+  const split = [['前九', nineTotal(0)], ['后九', nineTotal(9)], ['推杆', active.putts]];
   const switchBar =
-    '<div class="round-switch-bar" aria-label="单场复盘切换栏">' +
-      '<div class="round-switch-title">' +
-        '<strong>单场深度复盘</strong>' +
-        '<span class="stage-pill">首战目标：破 100（' + ev.targetTotal + '杆配额）</span>' +
-        '<span class="tiny">下拉切换球场与场次，联动更新下方「本场复盘总结」与「18洞逐洞图表」</span>' +
-      '</div>' +
-      '<div class="actions">' +
+    '<section class="round-lead"><div class="round-lead-head"><div><small>' +
+    (active._id === selectableRounds[0]._id ? '最近下场' : '所选场次') + ' · ' + esc(active.date) +
+    '</small><h2>' + esc(active.course) + '</h2></div><div class="round-total"><b>' + num(active.score, 0) +
+    '</b> 杆</div></div><div class="round-split">' + split.map(([label, value]) =>
+      '<div><small>' + label + '</small><b>' + num(value, 0) + '</b></div>').join('') +
+    (detail.length ? '<button type="button" class="btn secondary" data-open-scorecard="' + esc(active._id) + '">逐洞记分卡 ' + icon('arrow') + '</button>' : '') +
+    '</div><div class="round-selectors">' +
         '<select class="select" id="viz-course-filter" aria-label="筛选复盘球场">' +
           '<option value="all" ' + (selectedVizCourse === 'all' ? 'selected' : '') + '>全部球场 (' + selectableRounds.length + '场)</option>' +
           uniqueCourses.map(cn => {
@@ -2767,16 +2857,16 @@ function break100VisualizerSection(filteredRounds) {
           }).join('') +
         '</select>' +
       '</div>' +
-    '</div>';
+    '</section>';
 
   const summaryBlock = roundSummarySectionHTML(active, ev);
-  if (!ev.hasDetail) return pillarsHtml + switchBar + summaryBlock;
+  if (!ev.hasDetail) return switchBar + summaryBlock + pillarsHtml;
 
   const overTarget = active.score - ev.targetTotal;
   const hardOver = ev.hardActual - ev.hardTarget;
   const easyOver = ev.easyActual - ev.easyTarget;
 
-  return pillarsHtml + switchBar + summaryBlock +
+  return switchBar + summaryBlock + pillarsHtml +
     '<section class="panel" style="margin-bottom:18px">' +
       '<div class="panelhead">' +
         '<div><h2>逐洞破百目标透视与三行红绿灯复盘</h2>' +
@@ -4600,9 +4690,11 @@ function roundTable(a, brief = false) {
 
 function chart() {
   const a = completeRounds().slice(0, 12).reverse(), target = settings().target;
-  const W = 650, H = 212, padL = 36, padR = 92, topY = 24, baseY = 162;
+  const compact = matchMedia('(max-width:640px)').matches;
+  const W = compact ? Math.max(320, a.length * 55 + 85) : 650;
+  const H = 212, padL = compact ? 23 : 36, padR = compact ? 61 : 92, topY = 24, baseY = 162;
   if (!a.length) {
-    return '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="成绩趋势图占位">' +
+    return '<div class="chart" style="--plot-min:' + (a.length > 4 ? W : 0) + 'px"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="成绩趋势图占位">' +
       [75, 90, 105, 120].map((v, i) => '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + (baseY - i * 40) + '" y2="' + (baseY - i * 40) + '" stroke="#2B2E31"/><text x="' + (padL - 6) + '" y="' + (baseY + 4 - i * 40) + '" text-anchor="end" fill="#80868B" font-size="10">' + v + '</text>').join('') +
       '</svg><div class="chart-empty">你的进步曲线，从第一场完整 18 洞开始<small>支持切换「总杆轨迹」与「推杆 · 罚杆拆解」双视图</small></div></div>';
   }
@@ -4644,7 +4736,7 @@ function chart() {
         svg += '<text x="' + x(i) + '" y="192" text-anchor="middle" fill="#9AA0A6" font-size="9.5">' + r.date.slice(5) + '</text>';
       }
     });
-    return '<div class="chart">' + svg + '</svg></div>';
+    return '<div class="chart" style="--plot-min:' + (a.length > 4 ? W : 0) + 'px">' + svg + '</svg></div>';
   }
 
   // Score mode
@@ -4690,7 +4782,7 @@ function chart() {
       svg += '<text x="' + x(i) + '" y="188" text-anchor="middle" fill="#9AA0A6" font-size="9.5">' + r.date.slice(5) + '</text>';
     }
   });
-  return '<div class="chart">' + svg + '</svg></div>';
+  return '<div class="chart" style="--plot-min:' + (a.length > 4 ? W : 0) + 'px">' + svg + '</svg></div>';
 }
 
 function buildMilestones(cr, target) {
@@ -4931,21 +5023,22 @@ function overview() {
   const minutes = tt.reduce((s, x) => s + x.minutes, 0);
   const target = settings().target;
   const activeBag = bagClubs().filter(c => c.status === 'active');
-  const litCount = visitedCourses().size;
   const levels = buildMilestones(cr, target);
   const doneCount = levels.filter(x => x.done).length;
 
-  return pageHead('每一杆，离 85 杆更近一点。', '把球包码数、专项练习与下场复盘串成闭环。', addbutton('round', '记录下场')) +
-    '<section class="hero"><div class="hero-text"><div class="eyebrow">STAGE 1: BREAK 100 · ROAD TO ' + target + '</div>' +
-      '<h2>首战<em>突破 100 杆</em>：难洞守 +2，易洞保 +1，果岭两推收官。</h2>' +
-      '<p>执行「挥杆标On+1 · 每洞2推 · Index分级配额（99杆）」战术纪律，一步一阶迈向终极 ' + target + ' 杆。</p>' +
-      '<div class="herofoot">' +
-        '<span>当前首战目标 <b style="color:#FDD663">破100 (99杆)</b></span>' +
-        '<span>终极目标 <b>' + target + ' 杆</b></span>' +
-        '<span>已点亮球场 <b>' + litCount + ' 座</b></span>' +
-        '<span>主力球杆 <b>' + activeBag.length + ' / 14 支</b></span>' +
-        '<span>里程碑进度 <b>' + doneCount + ' / ' + levels.length + '</b></span>' +
-      '</div></div>' +
+  const latest = rr[0];
+  const best = st.bestScore;
+  const gap = best == null ? null : Math.max(0, best - STAGE1_TARGET);
+  const bestLabel = year === 'all' ? '个人最佳' : '年度最佳';
+  return pageHead('我的看板', '', addbutton('round', '记录下场')) +
+    '<section class="hero progress-hero"><div class="hero-text">' +
+      '<div class="stage-caption"><i></i> 第一阶段 · 破百</div>' +
+      '<h2><span>' + bestLabel + '</span><b>' + num(best, 0) + '</b><small>杆</small></h2>' +
+      '<p>' + (gap == null ? '记录一场完整 18 洞，开始追踪成绩。' : gap > 0 ? '距 99 杆还差 <strong>' + gap + ' 杆</strong>' : '<strong>已达成破百目标</strong>') +
+      ' <span class="long-goal">长期目标 ' + esc(target) + ' 杆</span></p></div>' +
+      (latest ? '<div class="hero-latest"><small>最近下场 · ' + esc(latest.date) + '</small><b>' + esc(latest.course) + '</b><span>' +
+        num(latest.score, 0) + ' 杆' + (latest.putts == null ? '' : ' · ' + num(latest.putts, 0) + ' 推') +
+        '</span><button class="textbtn" type="button" data-review="' + esc(latest._id) + '">查看这场复盘 ' + icon('arrow') + '</button></div>' : '') +
       '<svg class="hero-art" viewBox="0 0 470 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
         '<g fill="none" stroke="#81C995" opacity=".22"><path d="M480 12C290-45 280 70 330 112S450 198 370 230"/><path d="M480 28C310-28 302 72 348 108S475 196 394 230"/><path d="M480 45C330-10 322 74 366 104S498 192 418 230"/></g>' +
         '<ellipse cx="252" cy="168" rx="42" ry="18" fill="#284736" transform="rotate(-18 252 168)"/>' +
@@ -4954,14 +5047,8 @@ function overview() {
         '<path d="M96 188q68-82 146-28" stroke="#A8C7FA" stroke-width="1.6" stroke-dasharray="4 6" fill="none"/>' +
         '<circle cx="96" cy="188" r="4.5" fill="#E8EAED"/>' +
       '</svg></section>' +
-    '<section class="metrics">' +
-      metric('最近5场平均杆数', num(last5), '杆', cr.length ? '标准场等效均杆 ' + num(st.avgEqScore, 1) + ' · 最佳等效 ' + num(st.bestEqScore, 1) + ' 杆' : '完整18洞 · 待录入首场', 'trend') +
-      metric('推杆 / 罚杆场均', cr.length ? num(st.avgPutts) + ' / ' + num(st.avgPenalties) : '—', '', st.girPct != null ? '标On率 GIR ' + num(st.girPct, 0) + '% · FIR ' + num(st.firPct, 0) + '%' : '录入推杆、罚杆与标On后自动核算', 'flag') +
-      metric('累计训练投入', num(minutes / 60), '小时', tt.length + ' 次专项练习 · 在包 ' + activeBag.length + ' 支球杆', 'target') +
-      metric('高尔夫总花费', yuan(money), '', trainMoney > 0 ? '训练 ' + yuan(trainMoney) + ' · 下场及差旅 ' + yuan(round2(money - trainMoney)) : (year === 'all' ? '全部年份累计实际支出' : year + ' 年已记录实际支出'), 'wallet') +
-    '</section>' +
     '<section class="grid2">' +
-      '<div class="panel"><div class="panelhead"><div><h2>下场表现轨迹</h2><p>最近 12 场完整 18 洞数据追踪</p></div>' +
+      '<div class="panel"><div class="panelhead"><div><h2>下场表现轨迹</h2><p>' + (cr.length ? '最近 ' + Math.min(12, cr.length) + ' 场 · 完整 18 洞' : '完整 18 洞') + '</p></div>' +
         '<div style="display:flex;gap:8px;align-items:center"><div class="seg">' +
           '<button type="button" class="' + (chartMode === 'score' ? 'active' : '') + '" data-chart-mode="score">总杆轨迹</button>' +
           '<button type="button" class="' + (chartMode === 'detail' ? 'active' : '') + '" data-chart-mode="detail">推杆·罚杆</button>' +
@@ -4977,6 +5064,12 @@ function overview() {
           levels.map((l, i) => '<div class="milestone ' + (l.done ? 'done' : '') + '"><div class="level">' + (l.done ? '✓' : '0' + (i + 1)) + '</div><div><strong>' + l.t + '</strong><small>' + l.d + '</small></div><span class="status">' + (l.done ? '已点亮' : '待解锁') + '</span></div>').join('') +
         '</div><div class="progressline"><i style="width:' + (doneCount / levels.length * 100) + '%"></i></div>' +
         '<div class="tiny">' + (last5 !== null ? '最近均杆距首战破百（99杆）还差 ' + num(Math.max(0, last5 - STAGE1_TARGET)) + ' 杆 · 距终极 ' + target + ' 杆差 ' + num(Math.max(0, last5 - target)) + ' 杆' : '记录第一场完整 18 洞，自动点亮对应里程碑。') + '</div></div></div>' +
+    '</section>' +
+    '<section class="metrics">' +
+      metric(cr.length ? '近 ' + Math.min(cr.length, 5) + ' 场平均杆数' : '最近平均杆数', num(last5), '杆', cr.length ? '所选时段等效均杆 ' + num(st.avgEqScore, 1) + ' · 最佳等效 ' + num(st.bestEqScore, 1) + ' 杆' : '完整18洞 · 待录入首场', 'trend') +
+      metric('推杆 / 罚杆场均', cr.length ? num(st.avgPutts) + ' / ' + num(st.avgPenalties) : '—', '', st.girPct != null ? '标On率 GIR ' + num(st.girPct, 0) + '%' + (st.firPct == null ? '' : ' · FIR ' + num(st.firPct, 0) + '%') : '录入推杆、罚杆与标On后自动核算', 'flag') +
+      metric('累计训练投入', num(minutes / 60), '小时', tt.length + ' 次专项练习 · 在包 ' + activeBag.length + ' 支球杆', 'target') +
+      metric('高尔夫总花费', yuan(money), '', trainMoney > 0 ? '训练 ' + yuan(trainMoney) + ' · 下场及差旅 ' + yuan(round2(money - trainMoney)) : (year === 'all' ? '全部年份累计实际支出' : year + ' 年已记录实际支出'), 'wallet') +
     '</section>' +
     overviewHoleAttainmentPanel(cr) +
     '<section class="panel"><div class="panelhead"><div><h2>最近下场记录</h2><p>包含总杆、推杆/罚杆及 FIR / GIR 命中率</p></div><button type="button" class="textbtn" data-nav="rounds">管理全部下场 ' + icon('arrow') + '</button></div>' +
@@ -5014,15 +5107,14 @@ function diagnosisMarkup(st, target) {
 function roundsPage() {
   const a = rounds().filter(matches).filter(x => filter === 'all' || (filter === '18' && x.holes === 18) || (filter === '9' && x.holes === 9) || (filter === 'incomplete' && !x.complete));
   const st = roundStatsSummary(completeRounds());
-  return pageHead('每一次下场，都按破百配额精准复盘。', '当前首战目标：破 100（Index 1–9 洞目标 +2，Index 10–18 洞目标 +1；挥杆目标 标On+1；推杆目标 每洞 2 推）。', addbutton('round', '记录下场（支持逐洞）')) +
-    '<section class="panel" style="margin-bottom:16px"><div class="panelbody">' +
+  return pageHead('下场复盘', '', addbutton('round', '记录下场')) +
+    break100VisualizerSection(a) +
+    '<details class="review-rules panel"><summary>破百配额与跨球场换算 · 怎么算</summary><div class="panelbody">' +
       '<strong>当前目标 · 完整 18 洞打到 99 杆或更低</strong>' +
       '<p class="tiny">Par 72 球场：9 个 Index 1–9 洞各 +2，9 个 Index 10–18 洞各 +1，配额合计 99 杆。Par 71 时为 98 杆，Par 73 时为 100 杆，需再省 1 杆才破百。</p>' +
       '<p class="tiny">过程目标：标 On+1 为 Par 3 两杆、Par 4 三杆、Par 5 四杆上果岭；每洞最多两推。两项目标都完成时，Par 72 全场为 90 杆，与破百配额之间留有 9 杆余量。非推杆统计含罚杆。</p>' +
       '<p class="tiny">Index 请按当次发球台的记分卡填写。先守住各洞配额，再争取过程目标。</p>' +
-    '</div></section>' +
-    courseDifficultyUnifiedPanel(a) +
-    break100VisualizerSection(a) +
+    '</div>' + courseDifficultyUnifiedPanel(a) + '</details>' +
     '<div class="toolbar"><div class="filterchips">' +
       [['all', '全部下场'], ['18', '18洞'], ['9', '9洞'], ['incomplete', '待补全']].map(x => '<button type="button" class="chip ' + (filter === x[0] ? 'active' : '') + '" data-filter="' + x[0] + '">' + x[1] + '</button>').join('') +
     '</div><button type="button" class="btn secondary" data-csv="round">' + icon('download') + '导出CSV</button></div>' +
@@ -5418,7 +5510,7 @@ function trainingPage() {
       metric('训练批次 / 天数', all.length, '次', uniqueDays ? '覆盖 ' + uniqueDays + ' 个训练日' + (hasRange ? '（当前时段）' : '') : '当前筛选范围内的练习', 'target') +
       metric('累计时长', num(totalMin / 60), '小时', '每一次专注都会沉淀为肌肉记忆', 'clock') +
       metric('累计击球', all.reduce((s, x) => s + (x.balls || 0), 0), '颗', '仅统计已填球数的记录', 'flag') +
-      metric('最近训练日期', all.length ? all[0].date : '—', '', all.length ? (normalizeClubName(all[0].club) || all[0].focus) + (all[0].time ? ' · ' + all[0].time : '') : '新增训练后自动追踪时间轴', 'wallet') +
+      metric('最近训练日期', all.length ? all[0].date : '—', '', all.length ? (normalizeClubName(all[0].club) || all[0].focus) + (all[0].time ? ' · ' + all[0].time : '') : '新增训练后自动追踪时间轴', 'calendar') +
     '</section>' +
     trainingTimelineSectionHTML(all) +
     launchMonitorSectionHTML(all) +
@@ -5872,7 +5964,7 @@ function coursesPage() {
       const sx = coursePlayStats(x.name), sy = coursePlayStats(y.name);
       return (sy.lastDate || y.targetDate || '').localeCompare(sx.lastDate || x.targetDate || '');
     });
-  return pageHead('把想去的球场，变成走过的球道。', '全部 55 座内置球场已补齐蓝T/多T台 USGA 难度系数（CR / Slope）与当场等效破百线，一眼辨别友好刷杆场与高难试金石。', addbutton('course', '添加球场')) +
+  return pageHead('球场足迹', '', addbutton('course', '添加球场')) +
     atlasMarkup() +
     '<div class="resource-bar">' +
       '<div><strong>本地球道图与出行攻略库</strong><span class="tiny">直接关联当前文件夹内的球道图与 PDF 资料</span></div>' +
@@ -5992,7 +6084,7 @@ function render() {
   const viewFn = {overview, rounds: roundsPage, training: trainingPage, bag: bagPage, courses: coursesPage, journal: journalPage, expenses: expensePage}[page] || overview;
   $('#page').innerHTML = viewFn();
   $$('.nav button').forEach(x => {
-    const active = x.dataset.page === page;
+    const active = x.id === 'more-nav' ? ['bag', 'journal', 'expenses'].includes(page) : x.dataset.page === page;
     x.classList.toggle('active', active);
     x.setAttribute('aria-current', active ? 'page' : 'false');
   });
@@ -6000,6 +6092,11 @@ function render() {
   $$('[data-show-allyears]').forEach(x => x.onclick = () => { year = 'all'; render(); });
   $$('[data-chart-mode]').forEach(x => x.onclick = () => { chartMode = x.dataset.chartMode; render(); });
   $$('[data-add]').forEach(x => x.onclick = () => openForm(x.dataset.add));
+  $$('[data-review]').forEach(x => x.onclick = () => {
+    selectedVizCourse = 'all';
+    selectedRoundId = x.dataset.review;
+    navigate('rounds');
+  });
   $$('[data-nav]').forEach(x => x.onclick = () => navigate(x.dataset.nav));
   $$('[data-filter]').forEach(x => x.onclick = () => { filter = x.dataset.filter; render(); });
   $$('[data-edit]').forEach(x => x.onclick = () => { const r = records.find(r => r.id === x.dataset.edit); if (r) openForm(r.kind, r); });
@@ -6662,7 +6759,23 @@ async function importJSON(e) {
 }
 
 // Event Bindings & Startup
-$$('.nav button').forEach(x => x.onclick = () => navigate(x.dataset.page));
+$$('.nav [data-page]').forEach(x => {
+  x.setAttribute('aria-label', names[x.dataset.page]);
+  x.onclick = () => navigate(x.dataset.page);
+});
+matchMedia('(max-width:640px)').addEventListener('change', () => {
+  if (page === 'overview' && loaded) render();
+});
+$('#more-nav').onclick = () => {
+  const menu = $('#more-menu');
+  $('.more-links').innerHTML = ['bag', 'journal', 'expenses'].map(p =>
+    '<button type="button" data-destination="' + p + '" aria-current="' + (page === p ? 'page' : 'false') + '">' +
+    icon({bag:'bag', journal:'edit', expenses:'wallet'}[p]) + names[p] + icon('arrow') + '</button>').join('');
+  for (const b of menu.querySelectorAll('[data-destination]')) {
+    b.onclick = () => { menu.close(); navigate(b.dataset.destination); };
+  }
+  menu.showModal();
+};
 $('#settingsbtn').onclick = () => openForm('settings', kind('settings')[0]);
 $('#form').onsubmit = saveRecord;
 $('#closemodal').onclick = $('#cancelmodal').onclick = () => $('#dialog').close();
